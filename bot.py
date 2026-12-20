@@ -142,6 +142,7 @@ def admin_menu():
 
 @bot.message_handler(commands=['start', 'menu'])
 def start(message):
+    manager.register_user(message.from_user.id)
     user_state.pop(message.from_user.id, None)
     bot.send_message(message.chat.id, *section(message.from_user.id, 'menu')[:1],
                      reply_markup=main_menu(message.from_user.id), parse_mode='HTML')
