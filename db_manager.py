@@ -6,13 +6,13 @@ statuses = [('На этапе проектирования',), ('В процес
 
 GITHUB = 'https://github.com/NightKaiDEV/'
 MY_PROJECTS = [
-    {'name': 'M1L4 Pokemon', 'url': GITHUB + 'M1L4-pokemon', 'description': 'Telegram-бот с покемонами: создание, кормление, тренировка и бои.', 'status': statuses[2][0], 'skills': ['Python', 'API', 'Telegram']},
-    {'name': 'DayPlan', 'url': GITHUB + 'dayplan', 'description': 'Telegram-бот расписания с SQLite и inline-кнопками.', 'status': statuses[2][0], 'skills': ['Python', 'SQL', 'Telegram']},
-    {'name': 'ClimateHero', 'url': GITHUB + 'kodland_lats_project', 'description': 'Сайт о глобальном потеплении на Flask.', 'status': statuses[2][0], 'skills': ['Python', 'SQL', 'Flask', 'HTML']},
-    {'name': 'Speak Game', 'url': GITHUB + 'speak-game', 'description': 'Игра на произношение с распознаванием речи.', 'status': statuses[2][0], 'skills': ['Python', 'API']},
-    {'name': 'Chat Manager Bot', 'url': GITHUB + '3leessonkodland', 'description': 'Telegram-бот для управления чатом и антиспама.', 'status': statuses[2][0], 'skills': ['Python', 'Telegram']},
-    {'name': 'Kodland Bot', 'url': GITHUB + 'kodland-project', 'description': 'Учебный Telegram-бот с командами и викториной.', 'status': statuses[2][0], 'skills': ['Python', 'Telegram']},
-    {'name': 'SQLite Starter', 'url': GITHUB + 'SQlite-starting-teach', 'description': 'Учебный проект по основам SQLite.', 'status': statuses[4][0], 'skills': ['Python', 'SQL']},
+    {'name': 'M1L4 Pokemon', 'url': GITHUB + 'M1L4-pokemon', 'description': 'Telegram-бот с покемонами: создание, кормление, тренировка и бои через PokeAPI.', 'status': statuses[2][0], 'skills': ['Python', 'API', 'Telegram']},
+    {'name': 'DayPlan', 'url': GITHUB + 'dayplan', 'description': 'Telegram-бот расписания: занятия по дням недели, SQLite и inline-кнопки.', 'status': statuses[2][0], 'skills': ['Python', 'SQL', 'Telegram']},
+    {'name': 'ClimateHero', 'url': GITHUB + 'kodland_lats_project', 'description': 'Сайт о глобальном потеплении с регистрацией, входом и персональными советами на Flask.', 'status': statuses[2][0], 'skills': ['Python', 'SQL', 'Flask', 'HTML']},
+    {'name': 'Speak Game', 'url': GITHUB + 'speak-game', 'description': 'Игра на произношение английских слов с распознаванием речи, переводом и уровнями сложности.', 'status': statuses[2][0], 'skills': ['Python', 'API']},
+    {'name': 'Chat Manager Bot', 'url': GITHUB + '3leessonkodland', 'description': 'Telegram-бот для управления чатом: антиспам, бан и приветствие новых участников.', 'status': statuses[2][0], 'skills': ['Python', 'Telegram']},
+    {'name': 'Kodland Bot', 'url': GITHUB + 'kodland-project', 'description': 'Учебный Telegram-бот с командами, ответами на фото и викториной.', 'status': statuses[2][0], 'skills': ['Python', 'Telegram']},
+    {'name': 'SQLite Starter', 'url': GITHUB + 'SQlite-starting-teach', 'description': 'Учебный проект по SQLite: создание таблиц, добавление, выборка и сортировка данных.', 'status': statuses[4][0], 'skills': ['Python', 'SQL']},
 ]
 
 class DB_Manager:
