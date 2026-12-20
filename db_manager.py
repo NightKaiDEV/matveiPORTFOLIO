@@ -35,6 +35,7 @@ class DB_Manager:
                 review_id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER,
                 author TEXT, rating INTEGER, review_text TEXT, created_at TEXT DEFAULT CURRENT_TIMESTAMP)''')
             conn.execute('CREATE TABLE IF NOT EXISTS user_settings (user_id INTEGER PRIMARY KEY, language TEXT DEFAULT "ru")')
+            conn.execute('CREATE TABLE IF NOT EXISTS bot_users (user_id INTEGER PRIMARY KEY, first_seen TEXT DEFAULT CURRENT_TIMESTAMP)')
 
     def default_insert(self):
         with self.connect() as conn:
@@ -109,6 +110,10 @@ class DB_Manager:
             return conn.execute('SELECT author,rating,review_text,created_at FROM reviews ORDER BY review_id DESC LIMIT ? OFFSET ?',
                                 (limit, offset)).fetchall()
 
+    def register_user(self, user_id):
+        with self.connect() as conn:
+            conn.execute('INSERT OR IGNORE INTO bot_users(user_id) VALUES(?)', (user_id,))
+
     def get_language(self, user_id):
         with self.connect() as conn:
             row = conn.execute('SELECT language FROM user_settings WHERE user_id=?', (user_id,)).fetchone()
@@ -121,7 +126,7 @@ class DB_Manager:
 
     def get_stats(self):
         with self.connect() as conn:
-            users = conn.execute('SELECT COUNT(*) FROM user_settings').fetchone()[0]
+            users = conn.execute('SELECT COUNT(*) FROM bot_users').fetchone()[0]
             projects = conn.execute('SELECT COUNT(*) FROM projects WHERE user_id=1').fetchone()[0]
             reviews, avg = conn.execute('SELECT COUNT(*),COALESCE(AVG(rating),0) FROM reviews').fetchone()
             return users, projects, reviews, avg
